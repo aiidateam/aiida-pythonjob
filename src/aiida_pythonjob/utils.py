@@ -297,6 +297,8 @@ def serialize_ports(
     # Namespace
     if spec.is_namespace():
         name = getattr(spec.meta, "help", None) or "<namespace>"
+        if python_data is None:
+            return general_serializer(None, serializers=serializers, store=False, user=user)
         if is_structured_instance(python_data):
             python_data = structured_to_dict(python_data)
         if not isinstance(python_data, dict):
